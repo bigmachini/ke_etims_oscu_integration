@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_res_config_settings_etims" model="ir.ui.view">
+        <field name="name">res.config.settings.etims.form</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app string="eTIMS OSCU" name="etims_oscu" groups="ke_etims_oscu_integration.group_etims_admin">
+                    <block title="Connection">
+                        <setting string="Base URL"><field name="etims_base_url"/></setting>
+                        <setting string="Token URL"><field name="etims_token_url"/></setting>
+                        <setting string="TIN"><field name="etims_tin"/></setting>
+                        <setting string="Branch ID"><field name="etims_bhf_id"/></setting>
+                        <setting string="CMC Key"><field name="etims_cmc_key" password="True"/></setting>
+                        <setting string="Apigee App ID"><field name="etims_apigee_app_id"/></setting>
+                    </block>
+                    <block title="Credentials">
+                        <setting string="Client ID"><field name="etims_client_id"/></setting>
+                        <setting string="Client Secret"><field name="etims_client_secret" password="True"/></setting>
+                        <setting string="Device Serial Number"><field name="etims_dvc_srl_no"/></setting>
+                    </block>
+                    <block title="Operations">
+                        <button name="action_test_token" string="Test Token" type="object" class="btn-primary"/>
+                        <button name="action_initialize_oscu" string="Initialize OSCU" type="object"/>
+                        <button name="action_sync_master_data" string="Sync Code Tables" type="object"/>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+</odoo>

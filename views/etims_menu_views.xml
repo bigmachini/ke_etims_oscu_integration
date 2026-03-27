@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_etims_codes" model="ir.actions.act_window">
+        <field name="name">eTIMS Codes</field>
+        <field name="res_model">etims.code</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_etims_item_classes" model="ir.actions.act_window">
+        <field name="name">eTIMS Item Classes</field>
+        <field name="res_model">etims.item.class</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_etims_root" name="eTIMS" parent="account.menu_finance" sequence="90"/>
+    <menuitem id="menu_etims_codes" name="Codes" parent="menu_etims_root" action="action_etims_codes"/>
+    <menuitem id="menu_etims_item_classes" name="Item Classes" parent="menu_etims_root" action="action_etims_item_classes"/>
+</odoo>

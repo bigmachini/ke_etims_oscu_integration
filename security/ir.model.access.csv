@@ -1,0 +1,10 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_etims_api_log_viewer,access.etims.api.log.viewer,model_etims_api_log,ke_etims_oscu_integration.group_etims_viewer,1,0,0,0
+access_etims_api_log_admin,access.etims.api.log.admin,model_etims_api_log,ke_etims_oscu_integration.group_etims_admin,1,1,1,1
+access_etims_code_viewer,access.etims.code.viewer,model_etims_code,ke_etims_oscu_integration.group_etims_viewer,1,0,0,0
+access_etims_code_operator,access.etims.code.operator,model_etims_code,ke_etims_oscu_integration.group_etims_operator,1,1,1,0
+access_etims_item_class_viewer,access.etims.item.class.viewer,model_etims_item_class,ke_etims_oscu_integration.group_etims_viewer,1,0,0,0
+access_etims_item_class_operator,access.etims.item.class.operator,model_etims_item_class,ke_etims_oscu_integration.group_etims_operator,1,1,1,0
+access_etims_queue_viewer,access.etims.queue.viewer,model_etims_outbound_queue,ke_etims_oscu_integration.group_etims_viewer,1,0,0,0
+access_etims_queue_operator,access.etims.queue.operator,model_etims_outbound_queue,ke_etims_oscu_integration.group_etims_operator,1,1,1,0
+access_etims_queue_admin,access.etims.queue.admin,model_etims_outbound_queue,ke_etims_oscu_integration.group_etims_admin,1,1,1,1

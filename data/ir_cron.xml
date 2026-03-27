@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ir_cron_etims_master_sync" model="ir.cron">
+        <field name="name">eTIMS Master Data Sync</field>
+        <field name="model_id" ref="model_etims_api_client"/>
+        <field name="state">code</field>
+        <field name="code">model.sync_master_data()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="active">True</field>
+    </record>
+
+    <record id="ir_cron_etims_process_queue" model="ir.cron">
+        <field name="name">eTIMS Process Queue</field>
+        <field name="model_id" ref="model_etims_outbound_queue"/>
+        <field name="state">code</field>
+        <field name="code">model.cron_process_queue()</field>
+        <field name="interval_number">5</field>
+        <field name="interval_type">minutes</field>
+        <field name="active">True</field>
+    </record>
+</odoo>

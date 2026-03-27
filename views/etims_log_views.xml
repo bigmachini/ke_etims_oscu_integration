@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_etims_api_log_tree" model="ir.ui.view">
+        <field name="name">etims.api.log.tree</field>
+        <field name="model">etims.api.log</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="create_date"/>
+                <field name="name"/>
+                <field name="endpoint"/>
+                <field name="status"/>
+                <field name="http_status"/>
+                <field name="duration_ms"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_etims_api_log_form" model="ir.ui.view">
+        <field name="name">etims.api.log.form</field>
+        <field name="model">etims.api.log</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="endpoint"/>
+                            <field name="method"/>
+                            <field name="status"/>
+                        </group>
+                        <group>
+                            <field name="http_status"/>
+                            <field name="duration_ms"/>
+                            <field name="error_message"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Request"><field name="request_payload" nolabel="1"/></page>
+                        <page string="Response"><field name="response_payload" nolabel="1"/></page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_etims_api_logs" model="ir.actions.act_window">
+        <field name="name">eTIMS API Logs</field>
+        <field name="res_model">etims.api.log</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_etims_logs" name="API Logs" parent="menu_etims_root" action="action_etims_api_logs"/>
+</odoo>

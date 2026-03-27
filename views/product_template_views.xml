@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_product_template_form_etims" model="ir.ui.view">
+        <field name="name">product.template.form.etims</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_only_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/notebook" position="inside">
+                <page string="eTIMS">
+                    <group>
+                        <group>
+                            <field name="etims_item_cls_cd"/>
+                            <field name="etims_item_ty_cd"/>
+                            <field name="etims_orgn_nat_cd"/>
+                            <field name="etims_pkg_unit_cd"/>
+                            <field name="etims_qty_unit_cd"/>
+                            <field name="etims_tax_ty_cd"/>
+                        </group>
+                        <group>
+                            <field name="etims_status" readonly="1"/>
+                            <field name="etims_last_response" readonly="1"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <button name="action_send_to_etims" type="object" string="Send to eTIMS" class="btn-primary"/>
+                    </footer>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

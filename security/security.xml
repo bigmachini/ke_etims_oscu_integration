@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Viewer must be defined before Operator (Operator implies Viewer via ref). -->
+    <record id="group_etims_viewer" model="res.groups">
+        <field name="name">eTIMS Viewer</field>
+        <field name="category_id" ref="base.module_category_accounting"/>
+    </record>
+
+    <record id="group_etims_operator" model="res.groups">
+        <field name="name">eTIMS Operator</field>
+        <field name="category_id" ref="base.module_category_accounting"/>
+        <field name="implied_ids" eval="[(4, ref('ke_etims_oscu_integration.group_etims_viewer'))]"/>
+    </record>
+
+    <record id="group_etims_admin" model="res.groups">
+        <field name="name">eTIMS Admin</field>
+        <field name="category_id" ref="base.module_category_accounting"/>
+        <field name="implied_ids" eval="[(4, ref('ke_etims_oscu_integration.group_etims_operator'))]"/>
+    </record>
+</odoo>
